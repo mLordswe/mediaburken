@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# React + Tailwind + Vite Electrobun Template
+
+A fast Electrobun desktop app template with React, Tailwind CSS, and Vite for hot module replacement (HMR).
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Install dependencies
+bun install
+
+# Development without HMR (uses bundled assets)
+bun run dev
+
+# Development with HMR (recommended)
+bun run dev:hmr
+
+# Build for production
+bun run build
+
+# Build for production release
+bun run build:prod
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How HMR Works
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+When you run `bun run dev:hmr`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Vite dev server** starts on `http://localhost:5173` with HMR enabled
+2. **Electrobun** starts and detects the running Vite server
+3. The app loads from the Vite dev server instead of bundled assets
+4. Changes to React components update instantly without full page reload
 
-## Learn More
+When you run `bun run dev` (without HMR):
 
-To learn more about Next.js, take a look at the following resources:
+1. Electrobun starts and loads from `views://mainview/index.html`
+2. You need to rebuild (`bun run build`) to see changes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+├── src/
+│   ├── bun/
+│   │   └── index.ts        # Main process (Electrobun/Bun)
+│   └── mainview/
+│       ├── App.tsx         # React app component
+│       ├── main.tsx        # React entry point
+│       ├── index.html      # HTML template
+│       └── index.css       # Tailwind CSS
+├── electrobun.config.ts    # Electrobun configuration
+├── vite.config.ts          # Vite configuration
+├── tailwind.config.js      # Tailwind configuration
+└── package.json
+```
 
-## Deploy on Vercel
+## Customizing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **React components**: Edit files in `src/mainview/`
+- **Tailwind theme**: Edit `tailwind.config.js`
+- **Vite settings**: Edit `vite.config.ts`
+- **Window settings**: Edit `src/bun/index.ts`
+- **App metadata**: Edit `electrobun.config.ts`
